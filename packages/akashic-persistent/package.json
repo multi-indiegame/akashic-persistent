@@ -1,0 +1,51 @@
+{
+  "name": "@multi-indiegame/akashic-persistent",
+  "version": "1.0.0",
+  "description": "常時起動型のゲームから実行基盤へサイクルの区切りとスナップショット成績を申告するための Akashic Engine 拡張ライブラリ（コンテンツ側）",
+  "main": "lib/index.js",
+  "typings": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./protocol": {
+      "types": "./lib/protocol.d.ts",
+      "default": "./lib/protocol.js"
+    }
+  },
+  "files": [
+    "lib",
+    "akashic-lib.json",
+    "package.json",
+    "CHANGELOG.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "clean": "rimraf ./lib",
+    "build": "npm run clean && tsc -p ./",
+    "prepublishOnly": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/multi-indiegame/akashic-persistent.git",
+    "directory": "packages/akashic-persistent"
+  },
+  "keywords": [
+    "akashic",
+    "akashic-extension"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@multi-indiegame/akashic-scoreboard": "^1.0.0"
+  },
+  "devDependencies": {
+    "@akashic/akashic-engine": "~3.21.3",
+    "rimraf": "^6.0.1",
+    "typescript": "^5.7.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
