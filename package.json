@@ -4,7 +4,7 @@
   "description": "常時起動型のゲームを扱う Akashic Engine 拡張",
   "repository": {
     "type": "git",
-    "url": "https://github.com/multi-indiegame/akashic-persistent.git"
+    "url": "git+https://github.com/multi-indiegame/akashic-persistent.git"
   },
   "license": "MIT",
   "workspaces": [
@@ -22,5 +22,6 @@
     "prettier": "^3.9.6",
     "rimraf": "^6.0.1",
     "typescript": "^5.7.2"
-  }
+  },
+  "version": ""
 }
