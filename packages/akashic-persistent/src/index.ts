@@ -32,7 +32,7 @@ function findExternal(): PersistentExternal | null {
     const found = external[EXTERNAL_KEY] as PersistentExternal | undefined;
     if (
         !found ||
-        typeof found.endCycle !== "function" ||
+        typeof found.endGame !== "function" ||
         typeof found.setSnapshotPlayRecord !== "function" ||
         typeof found.setSnapshotPlayerRecord !== "function"
     ) {
@@ -44,7 +44,7 @@ function findExternal(): PersistentExternal | null {
 /**
  * 申告元をアクティブインスタンスに限る。
  *
- * WHY: パッシブインスタンスの申告は手元で書き換えられる恐れがある。区切りの
+ * WHY: パッシブインスタンスの申告は手元で書き換えられる恐れがある。終了の
  * 申告はプレイを終えるので、誰か 1 人の画面から通ると全員のゲームが止まる。
  * **この判定はライブラリが持つ**ので、実行基盤が external をどこに生やすかに
  * 関わらず指針が保たれる。
@@ -84,7 +84,7 @@ function activeExternal(): PersistentExternal | null {
 }
 
 /**
- * このインスタンスから区切りの申告やスナップショット成績の記録ができるか。
+ * このインスタンスから終了の申告やスナップショット成績の記録ができるか。
  *
  * **結果はローカル。** 同じ実行基盤の上でも、アクティブインスタンスでは true、
  * プレイヤーの画面では false ということがある。記録に関する表示を出すかどうかの
@@ -95,23 +95,27 @@ export function isSupported(): boolean {
 }
 
 /**
- * サイクルの区切りを申告する。
+ * ゲームを正常に終える。
  *
- * 対応している実行基盤は、このプレイを終えて、ゲームを最初から動かし直す。
- * 次のサイクルにはこのサイクルの状態を引き継がない。サイクルの結果を残すには、
- * 区切りの前に `@multi-indiegame/akashic-scoreboard` で記録しておくこと。
+ * 実行基盤へ正常に終わったことを申告してから、`g.game.terminateGame()` で
+ * このインスタンスのゲームを止める。対応している実行基盤は、このプレイの
+ * 記録を確定し、ゲームを最初から動かし直す。次のゲームにはこのゲームの状態を
+ * 引き継がない。結果を残すには、呼ぶ前に `@multi-indiegame/akashic-scoreboard`
+ * で記録しておくこと。
  *
- * 実行基盤がプレイを終えるまでの間、ゲームはそのまま進むことがある。
- *
- * **アクティブインスタンスに通らない分岐の中に置くと申告されない。**
+ * **全インスタンスで実行される処理の中で呼ぶこと。** 申告はアクティブ
+ * インスタンスからだけ送られ、ゲームはどのインスタンスでも止まる。
  * 結果は返らず、呼んだら待たずに返る。
  */
-export function endCycle(): void {
+export function endGame(): void {
     const external = activeExternal();
-    if (!external) {
-        return;
+    if (external) {
+        external.endGame();
     }
-    external.endCycle();
+    // WHY: 実行基盤が対応していなくても止める。対応の有無で分けると、
+    // インスタンスによって止まる・止まらないが分かれ、ゲームの状態が食い違う。
+    // 申告を先にするのは、申告のない終了を実行基盤がエラーとして扱えるようにするため
+    g.game.terminateGame();
 }
 
 /**
@@ -345,7 +349,7 @@ function warnIfCannotDetect(): void {
     if (typeof console !== "undefined" && console && console.warn) {
         console.warn(
             "[akashic-persistent] この実行基盤では g.game.isActiveInstance() が" +
-                "使えないため、区切りの申告とスナップショット成績の記録を行いません。" +
+                "使えないため、終了の申告とスナップショット成績の記録を行いません。" +
                 "Akashic Engine の版を上げてください。",
         );
     }

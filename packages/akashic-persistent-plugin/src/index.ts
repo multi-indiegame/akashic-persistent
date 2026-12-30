@@ -29,17 +29,17 @@ export {
 /**
  * 実行基盤が実装する側。
  *
- * サイクルの区切りで何をするか、スナップショット成績をどこに持ち誰に見せるかは、
+ * ゲームが終わったあとに何をするか、スナップショット成績をどこに持ち誰に見せるかは、
  * すべて実装側の責務。このプラグインは呼び出しを橋渡しするだけで、セキュリティ
  * 境界ではない（PROTOCOL.md 8 章）。
  */
 export interface PersistentBackend {
     /**
-     * サイクルの区切りの申告を受け取る。
+     * ゲームが正常に終わったことの申告を受け取る。
      *
      * 1 つのプレイで何度も呼ばれうる。2 回目以降をどう扱うかは実装が決める。
      */
-    endCycle(): void;
+    endGame(): void;
     /**
      * スナップショット成績の差分を受け取る。
      *
@@ -106,9 +106,9 @@ export class PersistentPlugin {
     createExternal(): PersistentExternal {
         const records = this._records.createExternal();
         const external: PersistentExternal = {
-            endCycle: () => {
+            endGame: () => {
                 try {
-                    this._backend.endCycle();
+                    this._backend.endGame();
                 } catch (_err) {
                     // WHY: 実行基盤の都合でコンテンツの進行を止めない
                 }
