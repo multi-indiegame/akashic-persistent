@@ -1,6 +1,6 @@
 {
   "name": "@multi-indiegame/akashic-persistent",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "常時起動型のゲームから実行基盤へゲームの終了とスナップショット成績を申告するための Akashic Engine 拡張ライブラリ（コンテンツ側）",
   "main": "lib/index.js",
   "typings": "lib/index.d.ts",
