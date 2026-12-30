@@ -1,7 +1,7 @@
 {
   "name": "@multi-indiegame/akashic-persistent-plugin",
   "version": "1.0.0",
-  "description": "常時起動型のゲームからサイクルの区切りとスナップショット成績を受け取るための Akashic Engine 拡張（コンテンツ実行基盤側のプラグイン）",
+  "description": "常時起動型のゲームからゲームの終了とスナップショット成績を受け取るための Akashic Engine 拡張（コンテンツ実行基盤側のプラグイン）",
   "main": "lib/index.js",
   "typings": "lib/index.d.ts",
   "exports": {

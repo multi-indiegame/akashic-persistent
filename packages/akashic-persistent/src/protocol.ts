@@ -32,8 +32,8 @@ export const PERSISTENT_MODE = "multi_persistent";
  * 上限の規則を 2 つの拡張で揃え、どちらかだけが変わることのないようにする。
  */
 export interface PersistentExternal {
-    /** サイクルの区切りを申告する */
-    endCycle: () => void;
+    /** ゲームが正常に終わったことを申告する */
+    endGame: () => void;
     /** スナップショット成績のうち、プレイ自体の記録を更新する */
     setSnapshotPlayRecord: (patch: ScoreRecordPatch) => void;
     /** スナップショット成績のうち、プレイヤーごとの記録を更新する */
@@ -54,7 +54,7 @@ export interface PersistentExternal {
 export const UNTRUSTED_SIGNATURE: ObjectSignature = {
     type: "object",
     content: {
-        endCycle: { type: "function", callbackProp: null },
+        endGame: { type: "function", callbackProp: null },
         setSnapshotPlayRecord: { type: "function", callbackProp: null },
         setSnapshotPlayerRecord: { type: "function", callbackProp: null },
     },
